@@ -1,0 +1,80 @@
+
+.modalOverlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0, 0, 0, 0.6);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 1000;
+}
+
+:root {
+  --yellow: #f4b000;
+  --header-bg: #575656;
+  --white: #ffffff;
+}
+/* Модальное окно */
+.modalContent {
+  background: #fff;
+  width: 650px;     /* больше ширина */
+  padding: 40px;    /* больше отступы */
+  border-radius: 14px;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.3);
+  animation: fadeIn 0.3s ease-in-out;
+  display: flex;
+  flex-direction: column;
+  gap: 28px;        /* расстояние между элементами */
+  position: relative;
+}
+
+
+.modalBtnClose {
+  position: absolute;
+  top: 18px;
+  right: 18px;
+  font-size: 28px;
+  background: none;
+  border: none;
+  cursor: pointer;
+  color: #423c3c;
+  transition: 0.2s;
+}
+
+.modalBtnClose:hover {
+  color: #000;
+}
+
+
+.modalTitle {
+  font-size: 30px;
+  font-weight: 600;
+  text-align: center;
+  margin-top: 10px;
+}
+
+.RegisterButton{
+  color: #ece8df;
+  font-weight: 600;
+  background-color: #f4b000;
+}
+.switchBtn{
+ background-color: #8f8f8f;
+ color: #ece8df;
+ align-self: center; 
+}
+
+/* Анимация появления */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(-10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}

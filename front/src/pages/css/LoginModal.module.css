@@ -1,0 +1,85 @@
+/* Тёмный фон */
+.modalOverlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0, 0, 0, 0.6);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 1000;
+}
+
+.modalContent {
+  background: #fff;
+  width: 500px;
+  max-width: 90%;
+  padding: 33px;
+  border-radius: 12px;
+  box-shadow: 0 6px 20px rgba(0,0,0,0.3);
+  animation: fadeIn 0.3s ease-in-out;
+  display: flex;
+  flex-direction: column;
+  gap: 25px;
+  height: 300px;
+  position: relative;
+}
+
+/* Кнопка закрыть крестиком */
+.modalBtnClose {
+  position: absolute;
+  top: 15px;
+  right: 15px;
+  font-size: 24px;
+  background: none;
+  border: none;
+  cursor: pointer;
+  color: #423c3c;
+}
+
+.modalBtnClose:hover {
+  color: #000;
+}
+
+/* Заголовок */
+.modalTitle {
+  font-size: 28px;
+  font-weight: 600;
+  text-align: center;
+  margin-top: 10px;
+}
+
+/* Поля ввода */
+.modalInput {
+  width: 100%;
+  padding: 14px;
+  font-size: 16px;
+  border: 1px solid #ccc;
+  border-radius: 8px;
+  transition: 0.2s;
+  align-self: center;
+}
+
+.modalInput:focus {
+  border-color: #f5c542;
+  outline: none;
+}
+
+/* Кнопка входа */
+.modalBtnMain {
+  color: #fff;
+  background: #f5c542;
+  font-size: 18px;
+}
+
+.modalBtnMain:hover {
+  background: #e0b538;
+}
+
+/* Плавное появление */
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(-10px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
