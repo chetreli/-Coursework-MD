@@ -1,0 +1,121 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
+
+.dashboard-page {
+  font-family: 'Inter', sans-serif;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  background: #f9f9f9;
+}
+
+/* Верхняя панель */
+.dashboard-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background-color: #f2f2f2;
+  padding: 16px 32px;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+  z-index: 2;
+}
+
+.logo-black { color: #000; font-weight: 700; font-size: 28px; }
+.logo-yellow { color: #f4b000; font-weight: 700; font-size: 28px; }
+
+/* Контент */
+.dashboard-content {
+  display: flex;
+  flex: 1;
+  padding: 40px 60px;
+  gap: 40px;
+}
+
+/* Боковая колонка */
+.dashboard-sidebar {
+  width: 300px;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.avatar-container {
+  display: flex;
+  justify-content: center;
+}
+
+.avatar {
+  width: 100px;
+  height: 100px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 2px solid #f4b000;
+}
+
+.client-info h2 {
+  text-align: center;
+  font-size: 22px;
+  margin-bottom: 10px;
+}
+
+.client-info p {
+  font-size: 16px;
+  margin: 4px 0;
+  padding: 10px;
+}
+
+/* Основная колонка */
+.dashboard-main {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 40px;
+}
+
+/* Расписание */
+.schedule h3, .attendance h3 {
+  font-size: 20px;
+  margin-bottom: 22px;
+}
+
+.schedule ul {
+  list-style: none;
+  padding: 0;
+}
+
+.schedule li {
+  font-size: 16px;
+  padding: 6px 0;
+}
+
+/* График посещений */
+.attendance-chart {
+  display: flex;
+  align-items: flex-end;
+  gap: 20px;
+  height: 120px;
+  margin-top: 50px;
+}
+
+.bar-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.bar {
+  width: 30px;
+  background-color: #f4b000;
+  border-radius: 6px 6px 0 0;
+}
+
+.bar-container span {
+  margin-top: 6px;
+  font-size: 14px;
+}
+
+/* Адаптив */
+@media (max-width: 1024px) {
+  .dashboard-content { flex-direction: column; padding: 20px; }
+  .dashboard-sidebar { width: 100%; flex-direction: row; justify-content: space-between; }
+  .dashboard-main { width: 100%; }
+}
