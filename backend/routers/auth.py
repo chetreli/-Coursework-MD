@@ -25,16 +25,44 @@ def detect_role_by_email(email: str):
 
 
 @router.post("/login")
-def login_staff(request: schemas.LoginRequest, db: Session = Depends(get_db)):
-    email = request.email
-    password = request.password
+def login_staff(
+    request: schemas.LoginRequest,
+    db: Session = Depends(get_db)
+):
+    email = request.email.lower()
 
-    user = db.query(models.Staff).filter(models.Staff.email == email).first()
-    if not user or not verify_password(password, user.password_hash):
-        raise HTTPException(status_code=401, detail="Неверный email или пароль")
+    user = db.query(models.Staff).filter(
+        models.Staff.email == email
+    ).first()
 
-    role = user.position.lower()  
-    token = create_access_token({"sub": email, "role": role})
+    if not user or not verify_password(
+        request.password,
+        user.password_hash
+    ):
+        raise HTTPException(
+            status_code=401,
+            detail="Неверный email или пароль"
+        )
+
+    # Определяем роль по должности
+    position = user.position.strip().lower()
+
+    if position in ["administrator", "admin"]:
+        role = "admin"
+
+    elif position == "trainer":
+        role = "trainer"
+
+    else:
+        raise HTTPException(
+            status_code=403,
+            detail="Для этой должности вход в систему не предусмотрен"
+        )
+
+    token = create_access_token({
+        "sub": email,
+        "role": role
+    })
 
     return {
         "access_token": token,

@@ -58,7 +58,7 @@ class StaffOut(BaseModel):
     staff_id: int
     full_name: str
     position: str
-    specialization: str | None
+    specialization: str | None = None
     phone: str
     email: EmailStr
 
@@ -75,8 +75,7 @@ class StaffBase(BaseModel):
 
 
 class StaffCreate(StaffBase):
-    password: str     
-    role: str         
+    password: str
 
 
 class StaffUpdate(BaseModel):
@@ -86,7 +85,7 @@ class StaffUpdate(BaseModel):
     phone: str | None = None
     email: EmailStr | None = None
     password: str | None = None
-    role: str | None = None
+
 
 
 class HallBase(BaseModel):

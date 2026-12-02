@@ -10,11 +10,12 @@ import axios from "axios";
 
 export default function AdminStaffForm({ staffId, onClose }) {
   const [formData, setFormData] = useState({
-    full_name: "",
-    phone: "",
-    email: "",
-    position: "",
-    salary: "",
+  full_name: "",
+  phone: "",
+  email: "",
+  position: "",
+  salary: "",
+  password: "",
   });
   const [loading, setLoading] = useState(false);
   const [positions, setPositions] = useState([]);
@@ -43,10 +44,11 @@ export default function AdminStaffForm({ staffId, onClose }) {
         headers: { Authorization: `Bearer ${token}` },
       });
       setFormData({
-        full_name: res.data.full_name || "",
-        phone: res.data.phone || "",
-        email: res.data.email || "",
-        position: res.data.position || "",
+         full_name: res.data.full_name || "",
+  phone: res.data.phone || "",
+  email: res.data.email || "",
+  position: res.data.position || "",
+  password: "",
       });
     } catch (err) {
       console.error("Ошибка загрузки сотрудника:", err);
@@ -84,7 +86,7 @@ export default function AdminStaffForm({ staffId, onClose }) {
 
       onClose(); // закрываем модалку после сохранения
     } catch (err) {
-      console.error("Ошибка сохранения:", err);
+      console.error("Ошибка сохранения:", err.response?.data || err);
       alert("Ошибка сохранения данных");
     } finally {
       setLoading(false);
@@ -129,6 +131,17 @@ export default function AdminStaffForm({ staffId, onClose }) {
         />
 
         <TextField
+        label="Пароль"
+        name="password"
+        type="password"
+        value={formData.password}
+        onChange={handleChange}
+        fullWidth
+        sx={{ mb: 2 }}
+        required={!isEditing}
+      />
+
+        <TextField
           select
           label="Должность"
           name="position"
@@ -138,11 +151,17 @@ export default function AdminStaffForm({ staffId, onClose }) {
           sx={{ mb: 2 }}
           required
         >
-          {positions.map((pos) => (
-            <MenuItem key={pos} value={pos}>
-              {pos}
-            </MenuItem>
-          ))}
+          <MenuItem value="trainer">
+    Тренер
+  </MenuItem>
+
+  <MenuItem value="administrator">
+    Администратор
+  </MenuItem>
+
+  <MenuItem value="manager">
+    Менеджер
+  </MenuItem>
         </TextField>
 
         <Box sx={{ display: "flex", justifyContent: "space-between", mt: 2 }}>

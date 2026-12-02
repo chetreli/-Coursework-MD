@@ -10,18 +10,33 @@ export default function LoginModal({ open, onClose, onLoginSuccess, switchToRegi
 
   if (!open) return null;
 
-  const submitForm = async () => {
-    // Определяем, какой эндпоинт использовать
-    const isStaff = email.endsWith("@admin.com") || email.endsWith("@admin.ru") || email.endsWith("@staff.com") || email.endsWith("@staff.ru");
-    const endpoint = isStaff ? "http://127.0.0.1:8000/auth/login" : "http://127.0.0.1:8000/clients/login";
+  
+const submitForm = async () => {
+  if (!email.trim() || !password) {
+    alert("Заполните email и пароль");
+    return;
+  }
 
-    const res = await fetch(endpoint, {
+  try {
+    // Сначала пробуем авторизацию сотрудника
+    let res = await fetch("http://127.0.0.1:8000/auth/login", {
       method: "POST",
       headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ email, password }),
+      body: JSON.stringify({ email: email.trim(), password }),
     });
 
-    const data = await res.json();
+    let data = await res.json();
+
+    // Если сотрудник не найден, пробуем клиента
+    if (!res.ok && res.status === 401) {
+      res = await fetch("http://127.0.0.1:8000/clients/login", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ email: email.trim(), password }),
+      });
+
+      data = await res.json();
+    }
 
     if (!res.ok) {
       alert("Ошибка: " + data.detail);
@@ -31,32 +46,44 @@ export default function LoginModal({ open, onClose, onLoginSuccess, switchToRegi
     const isClient = data.role === "client";
 
     if (isClient) {
-        if (!data.client_id) {
-        alert("Ошибка: client_id не получен. Обратитесь к администратору.");
+      if (!data.client_id) {
+        alert("Не получен ID клиента");
         return;
       }
-      localStorage.setItem("client_id", data.client_id);
-    }
-    
-    localStorage.setItem("token", data.access_token);
-    localStorage.setItem("role", data.role);
-    localStorage.setItem("full_name", data.full_name);
-    localStorage.setItem("user_id", isClient ? data.client_id : data.staff_id);
 
-    if (isClient) {
-      const subCheck = await fetch(`http://127.0.0.1:8000/clients/check-subscription/${data.client_id}`);
+      localStorage.setItem("client_id", data.client_id);
+
+      const subCheck = await fetch(
+        `http://127.0.0.1:8000/clients/check-subscription/${data.client_id}`
+      );
+
       const subData = await subCheck.json();
 
       if (!subData || !subData.active) {
+        localStorage.removeItem("token");
+        localStorage.removeItem("role");
+        localStorage.removeItem("user_id");
+        localStorage.removeItem("client_id");
+
         alert("Для продолжения купите абонемент!");
         navigate("/subscriptions");
         return;
       }
     }
 
+    localStorage.setItem("token", data.access_token);
+    localStorage.setItem("role", data.role);
+    localStorage.setItem("full_name", data.full_name);
+
+    localStorage.setItem(
+      "user_id",
+      isClient ? data.client_id : data.staff_id
+    );
+
     if (onLoginSuccess) onLoginSuccess(data);
 
     onClose();
+
     if (data.role === "admin") {
       navigate("/admin/dashboard");
     } else if (data.role === "trainer") {
@@ -64,7 +91,13 @@ export default function LoginModal({ open, onClose, onLoginSuccess, switchToRegi
     } else {
       navigate("/dashboard");
     }
-  };
+
+  } catch (error) {
+    console.error("Ошибка авторизации:", error);
+    alert("Не удалось подключиться к серверу");
+  }
+};
+
 
   return (
     <div className={styles.modalOverlay}>
