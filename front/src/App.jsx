@@ -14,31 +14,149 @@ import AdminInventory from "./pages/AdminInventory";
 import AdminInventoryForm from "./pages/AdminInventoryForm";
 import AdminStaff from "./pages/AdminStaff";
 import AdminStaffForm from "./pages/AdminStaffForm";
+import ProtectedRoute from "./components/ProtectedRoute";
+
 
 function App() {
   return (
     <Router>
       <Routes>
+        {/* Публичная главная страница */}
         <Route path="/" element={<HomePage />} />
-        <Route path="/dashboard" element={<ClientDashboard />} />
+
+        {/* Страницы для авторизованных пользователей */}
+        <Route
+          path="/dashboard"
+          element={
+            <ProtectedRoute>
+              <ClientDashboard />
+            </ProtectedRoute>
+          }
+        />
+
+        {/* Публичные страницы */}
         <Route path="/halls" element={<HallsPage />} />
         <Route path="/subscriptions" element={<SubscriptionsPage />} />
         <Route path="/staff" element={<EmployeesPage />} />
-        <Route path="/admin/finance" element={<FinancePage />} />
-        <Route path="/admin/dashboard" element={<AdminDashboard />} />
-        <Route path="/admin/trainigs" element={<AdminTrainings />} />
-        <Route path="/admin/clients" element={<AdminClients />} />
-        <Route path="/admin/halls" element={<AdminHalls />} />
-        <Route path="/admin/halls" element={<AdminHalls />} />
-        <Route path="/admin/halls/create" element={<AdminHallForm />} />
-        <Route path="/admin/halls/:id" element={<AdminHallForm />} />
-        <Route path="/admin/inventory" element={<AdminInventory />} />
-        <Route path="/admin/inventory/create" element={<AdminInventoryForm />} />
-        <Route path="/admin/inventory/:id" element={<AdminInventoryForm />} />
-        <Route path="/admin/staff/" element={<AdminStaff />} />
-        <Route path="/admin/staff" element={<AdminStaff />} />
-      <Route path="/admin/staff/add" element={<AdminStaffForm />} />
-      <Route path="/admin/staff/:staff_id" element={<AdminStaffForm />} />
+
+        {/* Административные страницы */}
+        <Route
+          path="/admin/dashboard"
+          element={
+            <ProtectedRoute requiredRole="admin">
+              <AdminDashboard />
+            </ProtectedRoute>
+          }
+        />
+
+        <Route
+          path="/admin/finance"
+          element={
+            <ProtectedRoute requiredRole="admin">
+              <FinancePage />
+            </ProtectedRoute>
+          }
+        />
+
+        <Route
+          path="/admin/trainigs"
+          element={
+            <ProtectedRoute requiredRole="admin">
+              <AdminTrainings />
+            </ProtectedRoute>
+          }
+        />
+
+        <Route
+          path="/admin/clients"
+          element={
+            <ProtectedRoute requiredRole="admin">
+              <AdminClients />
+            </ProtectedRoute>
+          }
+        />
+
+        <Route
+          path="/admin/halls"
+          element={
+            <ProtectedRoute requiredRole="admin">
+              <AdminHalls />
+            </ProtectedRoute>
+          }
+        />
+
+        <Route
+          path="/admin/halls/create"
+          element={
+            <ProtectedRoute requiredRole="admin">
+              <AdminHallForm />
+            </ProtectedRoute>
+          }
+        />
+
+        <Route
+          path="/admin/halls/:id"
+          element={
+            <ProtectedRoute requiredRole="admin">
+              <AdminHallForm />
+            </ProtectedRoute>
+          }
+        />
+
+        <Route
+          path="/admin/inventory"
+          element={
+            <ProtectedRoute requiredRole="admin">
+              <AdminInventory />
+            </ProtectedRoute>
+          }
+        />
+
+        <Route
+          path="/admin/inventory/create"
+          element={
+            <ProtectedRoute requiredRole="admin">
+              <AdminInventoryForm />
+            </ProtectedRoute>
+          }
+        />
+
+        <Route
+          path="/admin/inventory/:id"
+          element={
+            <ProtectedRoute requiredRole="admin">
+              <AdminInventoryForm />
+            </ProtectedRoute>
+          }
+        />
+
+        <Route
+          path="/admin/staff"
+          element={
+            <ProtectedRoute requiredRole="admin">
+              <AdminStaff />
+            </ProtectedRoute>
+          }
+        />
+
+        <Route
+          path="/admin/staff/add"
+          element={
+            <ProtectedRoute requiredRole="admin">
+              <AdminStaffForm />
+            </ProtectedRoute>
+          }
+        />
+
+        <Route
+          path="/admin/staff/:staff_id"
+          element={
+            <ProtectedRoute requiredRole="admin">
+              <AdminStaffForm />
+            </ProtectedRoute>
+          }
+        />
+
       </Routes>
     </Router>
   );

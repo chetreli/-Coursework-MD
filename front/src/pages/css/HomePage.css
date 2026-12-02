@@ -1,3 +1,4 @@
+
 @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
 
 :root {
@@ -6,34 +7,96 @@
   --white: #ffffff;
 }
 
-
+/* Основная страница */
 .home-page {
   font-family: 'Inter', sans-serif;
   min-height: 100vh;
   display: flex;
   flex-direction: column;
-  background: linear-gradient(45deg, #ffffff 0%, #dbd8d8 30%, #c4bebe 60%, #e5cd8f 80%, #ffd56c 100%);
+  background: linear-gradient(
+    45deg,
+    #ffffff 0%,
+    #dbd8d8 30%,
+    #c4bebe 60%,
+    #e5cd8f 80%,
+    #ffd56c 100%
+  );
+  overflow-x: hidden;
+  box-sizing: border-box;
 }
 
-
+/* Верхняя панель */
 .header {
+  width: 100%;
+  max-width: 100%;
+  box-sizing: border-box;
+
   display: flex;
   align-items: center;
-  gap: 740px;    
+  justify-content: space-between;
+
+  gap: 20px;
   background-color: var(--header-bg);
   padding: 16px 32px;
 }
 
+/* Логотип */
+.logo {
+  display: flex;
+  align-items: center;
+  flex-shrink: 0;
+  white-space: nowrap;
+}
 
+.logo-black,
+.logo-yellow {
+  font-size: 28px;
+  font-weight: 700;
+}
+
+.logo-black {
+  color: #000;
+}
+
+.logo-yellow {
+  color: var(--yellow);
+}
+
+/* Навигация */
+.menu-tabs {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  justify-content: flex-end;
+  overflow-x: auto;
+  overflow-y: hidden;
+}
+
+/* Группа кнопок администратора */
+.admin-menu-buttons {
+  display: inline-flex;
+  width: max-content;
+  flex-wrap: nowrap;
+}
+
+.admin-menu-buttons button {
+  white-space: nowrap;
+  font-family: 'Inter', sans-serif;
+  font-size: 13px;
+  padding: 8px 14px;
+}
+
+/* Контент */
 .content {
   flex: 1;
   display: flex;
   align-items: center;
   justify-content: center;
   min-height: calc(100vh - 80px);
+  box-sizing: border-box;
 }
 
-
+/* Главный блок */
 .main {
   display: flex;
   flex-direction: column;
@@ -43,22 +106,13 @@
   width: 100%;
   max-width: 1100px;
   margin: 0 auto;
+  box-sizing: border-box;
 }
 
-
-.logo-black, .logo-yellow {
-  font-size: 28px;
-  font-weight: 700;
-}
-
-.logo-black { color: #000; }
-.logo-yellow { color: var(--yellow); }
-
-
-
-.btn-yellow-big{
-  margin-right: 350px;
-  background-color: #f4b000;
+/* Кнопки */
+.btn-yellow-big {
+  margin-right: 0;
+  background-color: var(--yellow);
   color: #000;
   border: none;
   border-radius: 50px;
@@ -77,35 +131,37 @@
   font-size: 16px;
   font-weight: 600;
   cursor: pointer;
-  margin-right: 150px;
+  margin-right: 0;
 }
 
+.big {
+  padding: 16px 40px;
+  font-size: 18px;
+}
 
-.big { padding: 16px 40px; font-size: 18px; }
+.btn-yellow:hover,
+.btn-black:hover {
+  opacity: 0.9;
+}
 
-
-.btn-yellow:hover, .btn-black:hover { opacity: 0.9; }
-
-
+/* Текст о компании */
 .company-text {
   font-size: 42px;
   font-weight: 900;
   line-height: 1.4;
   text-align: left;
   max-width: 1100px;
+  width: 100%;
   color: #333;
   margin-bottom: 40px;
+  box-sizing: border-box;
 }
 
-
-.menu-tabs {
-  margin-left: 200px;
-}
-
+/* Элементы меню */
 .menu-item {
   background: none;
   border: none;
-  color: #bdbdbd;          
+  color: #bdbdbd;
   font-size: 18px;
   font-weight: 600;
   cursor: pointer;
@@ -118,7 +174,7 @@
 }
 
 .menu-item:hover {
-  color: #ffffff;         
+  color: #ffffff;
 }
 
 .menu-item::after {
@@ -136,9 +192,53 @@
   width: 100%;
 }
 
+/* Планшеты и небольшие экраны */
+@media (max-width: 1100px) {
+  .header {
+    padding: 14px 20px;
+    gap: 15px;
+  }
 
+  .admin-menu-buttons button {
+    font-size: 12px;
+    padding: 7px 10px;
+  }
+}
+
+/* Мобильные устройства */
 @media (max-width: 768px) {
-  .main { padding: 60px 20px; gap: 30px; }
-  .button-row { flex-direction: column; gap: 16px; }
-  .company-text { font-size: 24px; }
+  .header {
+    flex-direction: column;
+    align-items: flex-start;
+    padding: 14px 15px;
+    gap: 12px;
+  }
+
+  .menu-tabs {
+    width: 100%;
+    justify-content: flex-start;
+  }
+
+  .admin-menu-buttons {
+    flex-wrap: nowrap;
+  }
+
+  .main {
+    padding: 60px 20px;
+    gap: 30px;
+  }
+
+  .button-row {
+    flex-direction: column;
+    gap: 16px;
+  }
+
+  .company-text {
+    font-size: 24px;
+  }
+
+  .logo-black,
+  .logo-yellow {
+    font-size: 25px;
+  }
 }

@@ -3,8 +3,18 @@ from fastapi.middleware.cors import CORSMiddleware
 
 from . import models
 from .database import engine
-from .routers import clients, auth, staff, subscriptions, halls, admin, training, admin_clients, inventory, financial
-
+from .routers import (
+    admin,
+    admin_clients,
+    auth,
+    clients,
+    financial,
+    halls,
+    inventory,
+    staff,
+    subscriptions,
+    training,
+)
 
 app = FastAPI(title="FitCore API")
 
